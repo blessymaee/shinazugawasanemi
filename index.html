@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F8EDAD;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(248, 237, 173, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 2rem;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #CA1C1D;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #CA1C1D;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #CA1C1D;
+    }
+
+    /* Hero Section */
+    header {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-top: 1rem;
+      color: #CA1C1D;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    header p {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+    }
+
+    header.visible h1,
+    header.visible p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sections */
+    section {
+      padding: 8rem 2rem; /* increased padding for space */
+      max-width: 1200px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #CA1C1D;
+    }
+
+    /* About Me */
+    #about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #about img {
+      width: 250px;
+      border-radius: 20px;
+    }
+
+    #about .text {
+      max-width: 600px;
+    }
+
+    /* Skills */
+    #skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .skill {
+      background: #CA1C1D;
+      color: #fff;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Projects Section */
+    #projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .project {
+      background: #fff5d1;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .project img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .project:hover {
+      transform: scale(1.05);
+    }
+
+    .project .info {
+      padding: 1rem;
+    }
+
+    /* More Section */
+    #more {
+      text-align: center;
+    }
+
+    /* Contact Section */
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+      gap: 1rem;
+    }
+
+    #contact input, #contact textarea {
+      padding: 0.8rem;
+      border: 1px solid #CA1C1D;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    #contact button {
+      padding: 0.8rem;
+      background: #CA1C1D;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #contact button:hover {
+      background: #f53b3b;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(202, 28, 29, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #F8EDAD;
+        position: absolute;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        transition: left 0.3s;
+        padding: 1rem 0;
+      }
+
+      nav ul.active {
+        left: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      #about {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="a046222b1172a81a53467c5f4d8c829f.jpg" alt="Profile Picture">
+      B. Felonia
+    </div>
+    <div class="menu-toggle">&#9776;</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#skills">Projects</a></li>
+      <li><a href="#projects">Skills</a></li>
+      <li><a href="#more">More</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <h1>B. Felonia</h1>
+    <p>Greetings! I am Blessy Mae Felonia, a student with a passion for various things and such.</p>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <img src="3462237f39e03cbb8a0483d4fb4278fc_0.jpeg" alt="About Me Image">
+    <div class="text">
+      <h2>About Me</h2>
+      <p>Hello! I am Blessy Mae V. Felonia. 17 years old. January 4 2009 is the date when I was born. </p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Projects</h2>
+    <div class="skill"><h3>Love Calculator</h3><a href="https://blessymaee.github.io/sanemi/">A Calculator made to determine the value of both of your love.</a></div>
+    <div class="skill"><h3>Guessing Game</h3><a href="https://blessymaee.github.io/waterhashira/">A fun guessing game where your objective is guess a respective number.</a></div>
+    <div class="skill"><h3>More...</h3><a href="">coming soon^^ I plan to make more in the future, hehe ^_^</a></div>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Gallery of Skills</h2>
+    <div class="project">
+      <div class="info">
+        <img src="IMG_20260204_175610_845.jpg">
+        <h3>Drawings</h3>
+        <p>Can draw, mostly colorless illustrations and sketches, also digital art.</p>
+      </div>
+    </div>
+    <div class="project">
+      <div class="info">
+        <img src="Screenshot_20260304-112154_1.png">
+        <h3>Writing</h3>
+        <p>Writes literature: Mostly short stories, poetry, and essays. </p>
+      </div>
+    </div>
+     <div class="project">
+      <div class="info">
+        <img src="4_20260122_201315_0003.jpg">
+        <h3>Designing</h3>
+        <p>Designing posters, slogans, and such.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- More Section -->
+  <section id="more">
+    <h1>More about me!</h1>
+    <p>Feeling curious? Look here!</p>
+    <div class="skill"><h3>Hobbies</h3><p>Drawing, writing, editing, playing online games, reading, and watching k-drama and anime.</p></div>
+    <div class="skill"><h3>Likes</h3><p>Quiet places, spicy food, noodles, horror or thriller movies, listening to music.</p></div>
+    <div class="skill"><h3>Dislikes</h3><p>Loud places, too much sweets in food, chocolate, not being able to focus, cringe romance movies.</p></div>
+    <div class="skill"><h3>Fun Fact:</h3><p>I am not able to focus when too many things are happening at once.</p></div>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2026 B. Felonia. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    menuToggle.addEventListener('click', () => {
+      navUl.classList.toggle('active');
+    });
+
+    // Smooth scroll animations on section enter
+    const sections = document.querySelectorAll('section, header');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Smooth scroll for navigation links
+    const navLinks = document.querySelectorAll('nav ul li a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html
